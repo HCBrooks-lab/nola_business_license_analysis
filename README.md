@@ -12,6 +12,11 @@ This project analyzes active business license data from New Orleans to identify 
 - Q4 consistently demonstrates elevated business creation activity.
 - Business activity is heavily concentrated within specific commercial zones and ZIP codes.
 - Vendor and event-related business categories experienced notable growth in recent years.
+- New Orleans accounts for 10,028 of the 10,896 source records.
+- ZIP code 70130 has the highest license record count (1,724).
+- ZIP code 70119 has the greatest business type diversity (235).
+- Full Service Restaurants were among the most frequently recorded business types.
+- Missing business names affect 2,720 records (27.12%). 
 
 ## Interactive Project
 
@@ -26,6 +31,28 @@ This project analyzes approximately 10,900 active business license records using
 This project examines active business license records from New Orleans to understand how business activity changes across time, industry categories, and geographic areas.
 
 Using time-series analysis, category aggregation, and geospatial visualization, the project explores when business formation increased, which business types were most common, and where licensed businesses were concentrated from 2000 through 2025.
+
+Also, this project includes SQL analysis using SQLite, in addition to the existing Python analysis and Tableau visuals. 
+
+
+## SQL Analysis
+
+SQL was used with SQLite to further examine New Orleans business license records and identify patterns in business types, names, geographic distributionm and business start dates. 
+
+The analysis has 10 SQL queries covering: 
+
+**Dataset Overview:** Examoines record counts and business start date ranges. 
+**Geographic Distribution:** Reviews license records by city and ZIP code. 
+**Business Type Distribution:** Identifies the most frequently recorded business categories in New Orleans. 
+**Business Name Distribution:** Identifies the business names that appear most frequently in the license records. 
+**Annual Trends:** Examines business start year patterns from 2000-2025 and tracks trends among the five most common business types. 
+**Geographic Business Diversity:** Compares the number of distinct business types represented across New Orleans ZIP codes. 
+**Data Quality:** Evaluates missing values, blank fields, and placeholder business start dates. 
+
+The SQL analysis was performed in Jupyter Notebook using SQLite. Query results were reviewed to identify patterns, support findings, and evaluate potential data quality limitations. 
+
+**SQL Analysis Notebook:** [View SQL Analysis](https://github.com/HCBrooks-lab/nola_business_license_analysis/blob/main/nola_sql_analysis.ipynb)
+
 
 ## How I Approached the Analysis
 
@@ -53,7 +80,6 @@ Using time-series analysis, category aggregation, and geospatial visualization, 
 - Insight Development and Business Recommendations
 
 ## Methodology
-
 The analysis followed a structured data preparation and exploration process:
 
 - Collected active business license records from the City of New Orleans open data portal.
@@ -76,8 +102,9 @@ The analysis followed a structured data preparation and exploration process:
 - SQL
 - VS Code
 
-## Visualizations
 
+
+## Visualizations
 ### Business Starts Over Time (2000–2025)
 
 Business license starts demonstrate long-term growth across New Orleans despite periodic year-to-year fluctuations. The incomplete 2026 period was excluded so that every year in the comparison represents a complete reporting period.
@@ -111,12 +138,19 @@ Licensed businesses are concentrated within key commercial corridors and ZIP cod
 - **Analysis time range:** 2000–2025
 - **Granularity:** Individual business license records
 
-## Limitations
+## Data Quality and Limitations
 
-- The dataset contains active occupational license records and may not represent every form of business or economic activity in New Orleans.
-- The analysis identifies patterns and relationships but cannot determine what caused them.
-- Incomplete or inconsistently formatted date and location fields may affect time-based and geographic results.
-- The incomplete 2026 period was excluded from annual comparisons to prevent a partial year from being compared with complete years.
+Data quality checks were performed using SQL to identify missing values, blank fields, and potential inconsistencies within the New Orleans business license records.
+
+The analysis identified the following limitations:
+
+- **Missing Business Names:** 2,720 records (27.12%) had missing or blank business names. This limits the completeness of business-name analysis and may affect the interpretation of frequently appearing business names.
+- **Missing Business Types:** Only 2 records (0.02%) had missing or blank business types.
+- **ZIP Code Completeness:** No missing or blank ZIP codes were identified. ZIP codes were normalized to 5 digit values to combine records with ZIP+4 formatting.
+- **Business Start Dates:** No missing, blank, or unparseable business start dates were identified. However, 10 records (0.10%) contained the placeholder date `1900-01-02`, which may not represent the actual business start dates.
+- **License Records vs. Unique Businesses:** The dataset contains business license records, which should not be interpreted as a count of unique operating businesses. A business may have multiple license records.
+
+These limitations were considered while completing the analysis. In particular, missing business names and placeholder dates may affect certain findings, while differences in license record volume should not automatically be interpreted as differences in the number of unique businesses.
 
 ## Future Improvements
 
