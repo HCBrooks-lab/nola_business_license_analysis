@@ -51,7 +51,7 @@ The analysis has 10 SQL queries covering:
 
 The SQL analysis was performed in Jupyter Notebook using SQLite. Query results were reviewed to identify patterns, support findings, and evaluate potential data quality limitations. 
 
-**SQL Analysis Notebook:** [View SQL Analysis](https://github.com/HCBrooks-lab/nola_business_license_analysis/blob/main/nola_sql_analysis.ipynb)
+**SQL Analysis Notebook:** [View SQL Analysis](https://github.com/HCBrooks-lab/nola_business_license_analysis/blob/main/notebooks/nola_sql_analysis.ipynb)
 
 
 ## How I Approached the Analysis
